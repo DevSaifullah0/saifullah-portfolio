@@ -8,7 +8,7 @@ export const metadata = {
   title: "About",
 
   description:
-    "Learn more about Saifullah, a React Native Frontend Developer focused on building modern, responsive and user-friendly mobile applications.",
+    "Learn more about Saifullah, a React Native Full Stack Developer focused on building modern, responsive and user-friendly mobile applications, from the interface to the backend.",
 };
 
 export default function AboutPage() {
@@ -35,7 +35,7 @@ export default function AboutPage() {
           </p>
 
           <h1 className="mt-6 max-w-5xl text-5xl font-bold leading-tight tracking-tight md:text-8xl">
-            React Native Frontend Developer
+            React Native Full Stack Developer
             <span className="text-gray-400">
               {" "}
               focused on mobile experiences.
@@ -84,22 +84,18 @@ export default function AboutPage() {
             className="space-y-6 text-lg leading-8 text-gray-400"
           >
             <p>
-              I&apos;m a Computer Science student and React Native Frontend
-              Developer focused on building modern, responsive and
+              I&apos;m a Computer Science student and React Native Full Stack Developer focused on building modern, responsive and
               user-friendly mobile applications.
             </p>
 
             <p>
-              My primary focus is frontend mobile development using React
-              Native and JavaScript. I enjoy building clean interfaces,
+              My primary focus is mobile development using React Native and JavaScript, with Supabase and PostgreSQL on the backend. I enjoy building clean interfaces,
               navigation flows, reusable components and responsive layouts
               that provide a smooth user experience.
             </p>
 
             <p>
-              I also work with REST APIs, authentication and backend services
-              from the frontend side, allowing me to connect mobile
-              interfaces with real application data and functionality.
+              I also build the backend side of my apps: databases, authentication, APIs and server-side logic, so the mobile interface is connected to real application data and functionality.
             </p>
           </motion.div>
         </div>
@@ -112,8 +108,8 @@ export default function AboutPage() {
           <SectionTitle
             eyebrow="Development Focus"
             title="How I approach"
-            mutedTitle="frontend development."
-            description="I focus on creating mobile interfaces that are clean, responsive, reusable and connected to real application functionality."
+            mutedTitle="full stack development."
+            description="I focus on creating mobile apps that are clean, responsive, reusable and connected to real application functionality, from the screen to the database."
           />
 
           <div className="mt-14 grid gap-5 md:grid-cols-3">
@@ -133,7 +129,7 @@ export default function AboutPage() {
               {
                 number: "03",
                 title: "Reusable Components",
-                text: "Structuring React Native applications with reusable components and organized frontend code that is easier to maintain and scale.",
+                text: "Structuring React Native applications with reusable components and organized code that is easier to maintain and scale.",
               },
             ].map((item, index) => (
               <motion.div
@@ -174,12 +170,12 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Frontend Strengths */}
+      {/* Full Stack Strengths */}
 
       <section className="border-t border-gray-900 py-24">
         <div className="mx-auto max-w-7xl px-6">
           <SectionTitle
-            eyebrow="Frontend Strengths"
+            eyebrow="Full Stack Strengths"
             title="What I focus on"
             mutedTitle="while building apps."
           />
@@ -194,6 +190,10 @@ export default function AboutPage() {
               "State & Data Handling",
               "NativeWind Styling",
               "Android & iOS UI",
+              "Supabase & PostgreSQL",
+              "Row Level Security",
+              "Offline-First Sync",
+              "Push Notifications",
             ].map((item, index) => (
               <motion.div
                 key={item}
@@ -241,7 +241,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl px-6">
           <SectionTitle
             eyebrow="Skills"
-            title="Frontend technologies"
+            title="Full stack technologies"
             mutedTitle="I work with."
           />
 

@@ -35,7 +35,7 @@ export default function ProjectGallery({ project }) {
           </p>
 
           <h2 className="mt-5 text-3xl font-bold md:text-5xl">
-            Frontend screens from
+            App screens from
             <span className="text-gray-400">
               {" "}
               {project.title}.
@@ -43,8 +43,7 @@ export default function ProjectGallery({ project }) {
           </h2>
 
           <p className="mt-5 max-w-2xl leading-7 text-gray-400">
-            A closer look at the mobile interfaces, navigation flows and
-            frontend experiences built for the application.
+            A closer look at the mobile interfaces, navigation flows and user experiences built for the application.
           </p>
 
           <p className="mt-3 text-sm text-gray-500">

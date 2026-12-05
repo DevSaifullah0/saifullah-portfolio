@@ -19,8 +19,7 @@ export default function NotFound() {
 
         <p className="mx-auto mt-6 max-w-xl text-lg leading-8 text-gray-400">
           The page you&apos;re looking for doesn&apos;t exist or may have been
-          moved. You can return home or explore my React Native frontend
-          projects.
+          moved. You can return home or explore my React Native projects.
         </p>
 
         <div className="mt-10 flex flex-wrap justify-center gap-4">

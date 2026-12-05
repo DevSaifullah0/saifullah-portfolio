@@ -48,15 +48,14 @@ export default function ContactCTA() {
               Looking for a React Native
               <span className="text-gray-400">
                 {" "}
-                Frontend Developer?
+                Full Stack Developer?
               </span>
             </h2>
 
             <p className="mt-6 max-w-2xl text-lg leading-8 text-gray-400">
-              I&apos;m open to React Native frontend internships, junior
+              I&apos;m open to React Native full stack internships, junior
               developer roles and mobile application projects where I can build
-              responsive interfaces, smooth navigation flows and real-world
-              frontend experiences.
+              responsive interfaces, smooth navigation flows, backend services and real-world mobile experiences.
             </p>
 
             <motion.div

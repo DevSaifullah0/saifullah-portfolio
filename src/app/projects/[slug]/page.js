@@ -31,7 +31,7 @@ export async function generateMetadata({
 
   const projectTitle = slug === "ptcs"
     ? "PTCS | Karachi Electric Bus Routes"
-    : `${project.title} | React Native Frontend Project`;
+    : `${project.title} | React Native Full Stack Project`;
 
   return {
     title: projectTitle,
@@ -41,14 +41,14 @@ export async function generateMetadata({
 
     keywords: [
       project.title,
-      "React Native Frontend Developer",
+      "React Native Full Stack Developer",
       "React Native Project",
       "Mobile App Development",
       "JavaScript",
       "React Native CLI",
       "Mobile UI",
       "React Navigation",
-      "Frontend Development",
+      "Full Stack Development",
     ],
 
     openGraph: {

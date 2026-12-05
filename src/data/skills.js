@@ -12,7 +12,7 @@ export const skillGroups = [
   },
 
   {
-    title: "Frontend Development",
+    title: "Web Development",
     description:
       "Technologies I use to build responsive and interactive user interfaces.",
     skills: [
@@ -24,14 +24,17 @@ export const skillGroups = [
   },
 
   {
-    title: "Frontend Integration",
+    title: "Backend & Integration",
     description:
-      "Tools and services I use to connect mobile interfaces with real application data.",
+      "Tools and services I use to build the backend and connect mobile apps with real application data.",
     skills: [
+      "Supabase",
+      "PostgreSQL",
+      "Row Level Security",
+      "Edge Functions",
       "REST APIs",
       "Axios",
-      "Supabase Integration",
-      "Authentication Integration",
+      "Authentication",
     ],
   },
 

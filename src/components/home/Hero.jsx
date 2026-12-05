@@ -180,7 +180,7 @@ export default function Hero() {
               }}
               className="block text-gray-400"
             >
-              Frontend Developer.
+              Full Stack Developer.
             </motion.span>
           </motion.h1>
 
@@ -210,10 +210,7 @@ export default function Hero() {
             "
           >
             I build modern, responsive and user-friendly
-            mobile applications using React Native and
-            JavaScript, with a strong focus on clean UI,
-            reusable components, smooth navigation and
-            real-world frontend experiences.
+            mobile applications using React Native and JavaScript, from the interface to the backend, with a strong focus on clean UI, reusable components, smooth navigation and real-world full stack experiences.
           </motion.p>
 
           {/* Buttons */}
@@ -651,7 +648,7 @@ export default function Hero() {
             </p>
 
             <p className="mt-1 text-[13px] text-white">
-              Frontend Development
+              Full Stack Development
             </p>
           </motion.div>
 

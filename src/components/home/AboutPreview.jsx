@@ -39,7 +39,7 @@ export default function AboutPreview() {
             </p>
 
             <h2 className="mt-6 text-4xl font-bold leading-tight tracking-tight md:text-6xl">
-              Building frontend
+              Building full stack
               <span className="block text-gray-400">
                 mobile experiences.
               </span>
@@ -67,17 +67,11 @@ export default function AboutPreview() {
             }}
           >
             <p className="max-w-2xl text-lg leading-8 text-gray-400">
-              I&apos;m a React Native Frontend Developer focused on building
-              modern, responsive and user-friendly mobile applications. I work
-              primarily with React Native and JavaScript to create clean
-              interfaces, smooth navigation flows and reusable frontend
-              components.
+              I&apos;m a React Native Full Stack Developer focused on building modern, responsive and user-friendly mobile applications. I work with React Native and JavaScript for the interface and with Supabase and PostgreSQL for the backend, creating clean interfaces, smooth navigation flows and reusable components.
             </p>
 
             <p className="mt-6 max-w-2xl leading-8 text-gray-400">
-              I also integrate mobile interfaces with REST APIs,
-              authentication and application data to build complete real-world
-              frontend experiences.
+              I also build the backend side: databases, authentication and APIs, so each app is a complete, real-world experience from the screen to the data.
             </p>
 
             {/* Strengths */}

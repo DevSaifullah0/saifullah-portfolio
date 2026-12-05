@@ -69,7 +69,7 @@ export default function Navbar() {
               </p>
 
               <p className="mt-0.5 text-[13px] text-gray-400">
-                Frontend Developer
+                Full Stack Developer
               </p>
             </div>
           </Link>
@@ -202,7 +202,7 @@ export default function Navbar() {
                 </p>
 
                 <p className="mt-1 text-sm text-gray-300">
-                  Frontend Developer
+                  Full Stack Developer
                 </p>
               </div>
 

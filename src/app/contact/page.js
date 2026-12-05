@@ -4,7 +4,7 @@ export const metadata = {
   title: "Contact",
 
   description:
-    "Contact Saifullah for React Native frontend development opportunities, internships and mobile application projects.",
+    "Contact Saifullah for React Native full stack development opportunities, internships and mobile application projects.",
 };
 
 import { contact } from "../../data/site";
@@ -41,10 +41,9 @@ export default function ContactPage() {
           </h1>
 
           <p className="mt-8 max-w-2xl text-lg leading-8 text-gray-400">
-            I&apos;m open to React Native frontend internships, junior
+            I&apos;m open to React Native full stack internships, junior
             developer roles and mobile application projects where I can
-            contribute to responsive interfaces, smooth navigation and
-            real-world frontend experiences.
+            contribute to responsive interfaces, smooth navigation, backend services and real-world mobile experiences.
           </p>
         </motion.div>
       </section>
@@ -110,12 +109,12 @@ export default function ContactPage() {
               Looking for a React Native
               <span className="text-gray-400">
                 {" "}
-                Frontend Developer?
+                Full Stack Developer?
               </span>
             </h2>
 
             <p className="mt-6 max-w-2xl text-lg leading-8 text-gray-400">
-              Feel free to reach out for React Native frontend roles,
+              Feel free to reach out for React Native full stack roles,
               internships or mobile application development opportunities.
             </p>
 

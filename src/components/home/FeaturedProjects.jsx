@@ -43,8 +43,7 @@ export default function FeaturedProjects() {
 
             <p className="mt-6 max-w-2xl text-lg leading-8 text-gray-400">
               React Native projects where I focused on mobile UI development,
-              navigation, reusable components, API integration and complete
-              frontend user flows.
+              navigation, reusable components, backend services, API integration and complete full stack user flows.
             </p>
           </motion.div>
 

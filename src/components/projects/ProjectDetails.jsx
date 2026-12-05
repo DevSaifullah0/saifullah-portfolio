@@ -198,7 +198,7 @@ export default function ProjectDetails({
 
       <CaseStudySection
         number="03"
-        title="Frontend Approach"
+        title="Development Approach"
       >
         <p className="text-lg leading-8 text-gray-400">
           {project.solution}
@@ -246,12 +246,11 @@ export default function ProjectDetails({
 
       <CaseStudySection
         number="05"
-        title="Frontend & Integration Stack"
+        title="Full Stack Technologies"
       >
         <div>
           <p className="mb-7 max-w-2xl leading-7 text-gray-400">
-            The main technologies used to build the mobile interface,
-            navigation, application state and backend integrations.
+            The main technologies used to build the mobile interface, navigation, application state, backend services and database.
           </p>
 
           <div className="flex flex-wrap gap-3">
@@ -331,12 +330,11 @@ export default function ProjectDetails({
 
       <CaseStudySection
         number="07"
-        title="Frontend Learnings"
+        title="Full Stack Learnings"
       >
         <div>
           <p className="mb-6 max-w-2xl leading-7 text-gray-400">
-            Key frontend development concepts and practical skills I
-            strengthened while building this project.
+            Key full stack development concepts and practical skills I strengthened while building this project.
           </p>
 
           <div className="space-y-1">

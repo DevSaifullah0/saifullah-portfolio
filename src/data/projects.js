@@ -12,7 +12,7 @@ export const projects = [
 
     category: "React Native Expense Sharing Mobile Application",
 
-    role: "Solo Developer",
+    role: "React Native Full Stack Developer",
 
     status: "Working app",
 
@@ -174,7 +174,7 @@ export const projects = [
     details: [
       {
         label: "My Role",
-        value: "Solo developer: product design, app, backend, database and release",
+        value: "Solo full stack developer: product design, app, backend, database and release",
       },
       {
         label: "Platform",
@@ -260,14 +260,14 @@ export const projects = [
 
     category: "React Native E-Commerce Mobile Application",
 
-    role: "React Native Frontend Developer",
+    role: "React Native Full Stack Developer",
 
     status: "Completed",
 
     year: "2026",
 
     shortDescription:
-      "A modern fashion e-commerce mobile application where I focused on React Native frontend development, responsive UI, navigation, API integration and complete customer shopping flows.",
+      "A modern fashion e-commerce mobile application that I built end to end: the React Native app with responsive UI, navigation and complete customer shopping flows, backed by Supabase and PostgreSQL for authentication, products, inventory and orders.",
 
     coverImage: "/projects/excloth/cover.png",
 
@@ -355,13 +355,13 @@ export const projects = [
   
 ],
     overview:
-      "ExCloth is a modern fashion e-commerce mobile application built with React Native CLI. My primary focus was frontend mobile development, including responsive interfaces, navigation flows, reusable components, product interactions, authentication screens, checkout experiences and integration with backend services.",
+      "ExCloth is a modern fashion e-commerce mobile application built end to end with React Native CLI, Supabase and PostgreSQL. I worked on both sides: the mobile app, with responsive interfaces, navigation flows, reusable components, product interactions, authentication screens and checkout experiences, and the backend services and database behind it.",
 
     problem:
-      "A complete e-commerce mobile experience requires many frontend flows to work together smoothly. Authentication, product browsing, variants, wishlist, cart state, shipping addresses, checkout, payments and order management all need clear navigation, consistent UI and reliable data handling.",
+      "A complete e-commerce experience requires the app and the backend to work together smoothly. Authentication, product browsing, variants, wishlist, cart state, shipping addresses, checkout, payments and order management all need clear navigation, consistent UI, and reliable, well-structured data on the server.",
 
     solution:
-      "I built the ExCloth mobile frontend using React Native CLI and JavaScript, creating reusable interfaces and connected user flows across the application. React Navigation handles screen navigation, NativeWind is used for styling, and Axios and Supabase integrations connect the frontend with authentication, product, inventory and order data. Supabase and PostgreSQL provide the backend and database layer.",
+      "I built ExCloth using React Native CLI and JavaScript on the mobile side, creating reusable interfaces and connected user flows across the application. React Navigation handles screen navigation and NativeWind is used for styling. On the backend, Supabase and PostgreSQL provide authentication and the database layer for products, inventory and orders, and the app connects to them through Axios and Supabase integrations.",
 
     features: [
       "User Authentication",
@@ -403,7 +403,7 @@ export const projects = [
     details: [
       {
         label: "My Role",
-        value: "React Native Frontend Developer",
+        value: "React Native Full Stack Developer",
       },
 
       {
@@ -459,7 +459,7 @@ export const projects = [
 
     learnings: [
       "Building reusable React Native components",
-      "Structuring scalable mobile frontend projects",
+      "Structuring scalable full stack mobile projects",
       "Creating responsive mobile interfaces",
       "Designing complex navigation flows",
       "Managing application state and local storage",
@@ -469,7 +469,8 @@ export const projects = [
       "Designing cart and checkout experiences",
       "Integrating Supabase services with React Native",
       "Building order and payment user flows",
-      "Debugging Android and iOS frontend issues",
+      "Debugging Android and iOS issues",
+      "Structuring Supabase and PostgreSQL data for products, inventory and orders",
     ],
 
     links: {
@@ -490,14 +491,14 @@ export const projects = [
 
   category: "React Native Real Estate Mobile Application",
 
-  role: "React Native Frontend Developer",
+  role: "React Native Full Stack Developer",
 
   status: "Completed",
 
   year: "2026",
 
   shortDescription:
-    "A modern real estate mobile application built with React Native and Expo where buyers can discover, search, filter and save properties, while brokers can publish and manage their property listings.",
+    "A modern real estate mobile application built with React Native, Expo and Supabase where buyers can discover, search, filter and save properties, while brokers can publish and manage their property listings.",
 
   coverImage: "/projects/villa/cover.png",
 
@@ -570,13 +571,13 @@ export const projects = [
   ],
 
   overview:
-    "Villa is a role-based real estate mobile application developed with React Native, Expo and TypeScript. The application provides separate experiences for property buyers and brokers. Buyers can discover properties, search and filter listings, view detailed property information and save favorites, while brokers can publish, edit and manage their own property listings.",
+    "Villa is a role-based real estate mobile application developed with React Native, Expo and TypeScript. The application provides separate experiences for property buyers and brokers. Buyers can discover properties, search and filter listings, view detailed property information and save favorites, while brokers can publish, edit and manage their own property listings. The app was built end to end, with the mobile app on React Native and Expo and the data layer on Supabase and PostgreSQL.",
 
   problem:
     "Property discovery applications require multiple user experiences to work together smoothly. Buyers need a simple way to browse, search, filter and save properties, while property brokers need tools to publish and manage listings. Authentication, role-based navigation, property images, listing management and backend data must remain organized and easy to use across the application.",
 
   solution:
-    "I developed Villa using React Native with Expo and TypeScript, creating reusable mobile interfaces and role-based navigation flows for buyers and brokers. Expo Router handles application navigation, Clerk provides authentication, Supabase manages property and application data, Zustand handles client-side state such as filters, and NativeWind provides responsive and reusable styling throughout the application.",
+    "I developed Villa using React Native with Expo and TypeScript, creating reusable mobile interfaces and role-based navigation flows for buyers and brokers. Expo Router handles application navigation, Clerk provides authentication, Supabase manages property and application data, Zustand handles client-side state such as filters, and NativeWind provides responsive and reusable styling throughout the application. On the backend side, I used Supabase and PostgreSQL to store and serve property and application data for both buyers and brokers.",
 
   features: [
     "User Authentication",
@@ -622,7 +623,7 @@ export const projects = [
   details: [
     {
       label: "My Role",
-      value: "React Native Frontend Developer",
+      value: "React Native Full Stack Developer",
     },
 
     {

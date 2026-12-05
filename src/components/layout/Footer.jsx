@@ -27,8 +27,7 @@ export default function Footer() {
             </Link>
 
             <p className="mt-4 max-w-md leading-7 text-gray-400">
-              React Native Frontend Developer focused on building modern,
-              responsive and user-friendly mobile applications.
+              React Native Full Stack Developer focused on building modern, responsive and user-friendly mobile applications.
             </p>
 
             <p className="mt-5 inline-flex items-center gap-3 rounded-full border border-gray-800 px-4 py-2 text-sm text-gray-300">

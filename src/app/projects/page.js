@@ -8,7 +8,7 @@ export const metadata = {
   title: "Projects",
 
   description:
-    "Explore React Native frontend projects built by Saifullah, focused on mobile UI, navigation, reusable components and API integration.",
+    "Explore React Native full stack projects built by Saifullah, from mobile UI and navigation to backend services, databases and API integration.",
 };
 
 export default function ProjectsPage() {
@@ -45,8 +45,7 @@ export default function ProjectsPage() {
           <p className="mt-8 max-w-3xl text-lg leading-8 text-gray-400">
             A collection of React Native projects that demonstrate my
             approach to mobile UI development, responsive layouts,
-            navigation, reusable components, API integration and complete
-            frontend application flows.
+            navigation, reusable components, backend services, databases and complete full stack application flows.
           </p>
         </motion.div>
       </section>

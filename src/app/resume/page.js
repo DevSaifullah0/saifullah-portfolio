@@ -7,7 +7,7 @@ export const metadata = {
   title: "Resume",
 
   description:
-    "View and download the professional resume of Saifullah, a React Native Frontend Developer.",
+    "View and download the professional resume of Saifullah, a React Native Full Stack Developer.",
 };
 
 export default function ResumePage() {
@@ -52,12 +52,12 @@ export default function ResumePage() {
             <span className="h-px w-10 bg-gray-800" />
 
             <span className="text-sm font-medium text-gray-300">
-              React Native Frontend Developer
+              React Native Full Stack Developer
             </span>
           </div>
 
           <p className="mt-6 max-w-xl leading-7 text-gray-400">
-            View my resume to explore my React Native frontend skills,
+            View my resume to explore my React Native full stack skills,
             mobile development projects, technical experience and education.
           </p>
         </div>

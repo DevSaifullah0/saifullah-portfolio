@@ -27,19 +27,21 @@ export const metadata = {
   metadataBase: new URL(siteUrl),
 
   title: {
-    default: "Saifullah | React Native Frontend Developer",
+    default: "Saifullah | React Native Full Stack Developer",
     template: "%s | Saifullah",
   },
 
   description:
-    "Portfolio of Saifullah, a React Native Frontend Developer focused on building modern, responsive and user-friendly mobile applications using React Native and JavaScript.",
+    "Portfolio of Saifullah, a React Native Full Stack Developer focused on building modern, responsive and user-friendly mobile applications, from the React Native interface to the backend and database.",
 
   keywords: [
     "Saifullah",
-    "React Native Frontend Developer",
+    "React Native Full Stack Developer",
     "React Native Developer",
     "Mobile App Developer",
-    "Frontend Developer",
+    "Full Stack Developer",
+    "Supabase",
+    "PostgreSQL",
     "JavaScript Developer",
     "React Native CLI",
     "NativeWind",
@@ -56,10 +58,10 @@ export const metadata = {
   ],
 
   openGraph: {
-    title: "Saifullah | React Native Frontend Developer",
+    title: "Saifullah | React Native Full Stack Developer",
 
     description:
-      "React Native Frontend Developer portfolio showcasing modern mobile applications, responsive interfaces and real-world frontend projects.",
+      "React Native Full Stack Developer portfolio showcasing modern mobile applications built end to end, from responsive interfaces to backend services and databases.",
 
     type: "website",
   },
