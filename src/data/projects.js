@@ -246,6 +246,7 @@ export const projects = [
 
     links: {
       github: "https://github.com/DevSaifullah0/ESplit",
+      apk: "https://github.com/DevSaifullah0/ESplit/releases/download/ESplit_v1.0.0/app-release.apk",
     },
   },
   ptcsProject,
