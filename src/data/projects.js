@@ -1,6 +1,253 @@
 import { ptcsProject } from "./ptcs";
 
 export const projects = [
+  {
+    id: 4,
+
+    slug: "esplit",
+
+    featured: true,
+
+    title: "ESplit",
+
+    category: "React Native Expense Sharing Mobile Application",
+
+    role: "Solo Developer",
+
+    status: "Working app",
+
+    year: "2026",
+
+    shortDescription:
+      "ESplit is an offline-first expense-sharing app for friends, trips and households. It tracks who paid what, works out who owes whom, and suggests who should pay whom to settle up. It supports 30 languages and many currencies.",
+
+    coverImage: "/projects/esplit/cover.jpg",
+
+    images: [
+      {
+        name: "Welcome Screen",
+        src: "/projects/esplit/welcome.png",
+        alt: "ESplit welcome screen",
+      },
+      {
+        name: "Sign In",
+        src: "/projects/esplit/sign-in.png",
+        alt: "ESplit sign in screen",
+      },
+      {
+        name: "Create Account",
+        src: "/projects/esplit/create-account.png",
+        alt: "ESplit create account screen with live password checks",
+      },
+      {
+        name: "Reset Password",
+        src: "/projects/esplit/reset-password.png",
+        alt: "ESplit password reset screen using a 6-digit code",
+      },
+      {
+        name: "Sign In (Dark Mode)",
+        src: "/projects/esplit/sign-in-dark.png",
+        alt: "ESplit sign in screen in dark mode",
+      },
+      {
+        name: "Home",
+        src: "/projects/esplit/home.png",
+        alt: "ESplit home screen with overall balance, quick actions and groups",
+      },
+      {
+        name: "Groups",
+        src: "/projects/esplit/groups.png",
+        alt: "ESplit groups list showing your position in each group",
+      },
+      {
+        name: "Group Detail",
+        src: "/projects/esplit/group-detail.png",
+        alt: "ESplit group page with your position and member balance rails",
+      },
+      {
+        name: "Settle Up",
+        src: "/projects/esplit/settle-up.png",
+        alt: "ESplit settle up screen with a suggested payment and the balances after it",
+      },
+      {
+        name: "Add Expense",
+        src: "/projects/esplit/add-expense.png",
+        alt: "ESplit add expense screen",
+      },
+      {
+        name: "Insights",
+        src: "/projects/esplit/insights.png",
+        alt: "ESplit insights showing who owes you and monthly spending",
+      },
+      {
+        name: "Insights Breakdown",
+        src: "/projects/esplit/insights-breakdown.png",
+        alt: "ESplit insights with biggest expenses and breakdowns by category and by group",
+      },
+      {
+        name: "Notifications",
+        src: "/projects/esplit/notifications.png",
+        alt: "ESplit notification center",
+      },
+      {
+        name: "Home (Dark Mode)",
+        src: "/projects/esplit/home-dark.png",
+        alt: "ESplit home screen in dark mode",
+      },
+      {
+        name: "Group (Dark Mode)",
+        src: "/projects/esplit/group-dark.png",
+        alt: "ESplit group page in dark mode",
+      },
+      {
+        name: "Insights (Dark Mode)",
+        src: "/projects/esplit/insights-dark.png",
+        alt: "ESplit insights in dark mode",
+      },
+      {
+        name: "30 Languages",
+        src: "/projects/esplit/languages.png",
+        alt: "ESplit language picker with 30 languages",
+      },
+      {
+        name: "Urdu (Right-to-Left)",
+        src: "/projects/esplit/home-urdu-rtl.png",
+        alt: "ESplit home screen with a full right-to-left interface in Urdu",
+      },
+    ],
+
+    overview:
+      "ESplit solves the \"who owes whom\" problem for shared spending. People create a group (a trip, a flat, a dinner club), invite friends with a link or code, and log expenses as they happen. ESplit keeps a running balance for every member and, at settle-up time, suggests a short list of payments that clears all debts.",
+
+    problem:
+      "Shared costs on trips, in flats and among friends are easy to lose track of: who paid what, who owes whom, and how to settle up without a long chain of payments. An app that handles money also has to be exact to the last unit and has to keep working when the connection drops.",
+
+    solution:
+      "I built ESplit end to end as a solo developer. Every amount is stored as an integer in the currency's smallest unit, so balances never drift through floating-point rounding and splits always add up exactly to the total. Changes are saved to a local SQLite database and an outbox first, then sync when the connection returns, with idempotency keys to stop duplicates and versioned edits to stop two people silently overwriting each other. On the backend, every change goes through a Postgres function that checks membership and role, with Row Level Security as a second layer and an audit log of every action. A database trigger calls a Supabase Edge Function that sends push notifications through Firebase Cloud Messaging.",
+
+    features: [
+      "Groups with Photo and Description",
+      "Invite by Link, Code or WhatsApp",
+      "Archive and Unarchive Groups",
+      "Expenses with Category, Payer and Receipt Photos",
+      "Equal and Exact-Amount Splits",
+      "Live Balance Rails for Every Member",
+      "Overall Balance on Home",
+      "Settle-Up Payment Suggestions",
+      "Cash and Bank Payment Recording",
+      "Balance Preview After a Payment",
+      "Multi-Currency Groups",
+      "Estimated Value in Your Own Currency",
+      "Safe Currency Change with Amount Rescaling",
+      "Insights with 3, 6 and 12 Month Charts",
+      "One-Tap Payment Reminders",
+      "Biggest Expenses, Category and Group Breakdowns",
+      "Push Notifications for Expenses and Payments",
+      "In-App Notification Center",
+      "30 Languages",
+      "Right-to-Left Layouts for Urdu, Arabic and Persian",
+      "Light and Dark Themes",
+      "Email Sign-Up with Verification Codes",
+      "Password Reset",
+      "Google Sign-In",
+      "Profile, Default Currency and Notification Preferences",
+      "Sync Status and Activity History",
+      "In-App Privacy Policy and Terms",
+    ],
+
+    techStack: [
+      "React Native",
+      "TypeScript",
+      "Supabase",
+      "PostgreSQL",
+      "React 19",
+      "React Navigation",
+      "Reanimated",
+      "react-native-svg",
+      "SQLite (op-sqlite)",
+      "Firebase Cloud Messaging",
+      "Edge Functions (Deno)",
+      "Kotlin Native Module",
+      "Jest",
+    ],
+
+    details: [
+      {
+        label: "My Role",
+        value: "Solo developer: product design, app, backend, database and release",
+      },
+      {
+        label: "Platform",
+        value: "Android & iOS",
+      },
+      {
+        label: "Frontend",
+        value: "React Native 0.88 (New Architecture, Hermes)",
+      },
+      {
+        label: "Language",
+        value: "TypeScript",
+      },
+      {
+        label: "Navigation",
+        value: "React Navigation 7",
+      },
+      {
+        label: "Animation",
+        value: "Reanimated 4",
+      },
+      {
+        label: "Local Storage",
+        value: "SQLite (op-sqlite) with outbox sync",
+      },
+      {
+        label: "Backend Service",
+        value: "Supabase",
+      },
+      {
+        label: "Database",
+        value: "PostgreSQL with Row Level Security",
+      },
+      {
+        label: "Push Notifications",
+        value: "Firebase Cloud Messaging",
+      },
+      {
+        label: "Testing",
+        value: "Jest and SQL database tests",
+      },
+      {
+        label: "Languages",
+        value: "30, including right-to-left",
+      },
+      {
+        label: "Project Type",
+        value: "Expense Sharing Mobile Application",
+      },
+      {
+        label: "Year",
+        value: "2026",
+      },
+    ],
+
+    learnings: [
+      "Handling money exactly with integer minor units and per-currency decimal places",
+      "Spreading leftover units in a fixed order so shares always add up to the total",
+      "Designing an offline-first app with local SQLite, an outbox and idempotency keys",
+      "Rejecting stale edits with versioned updates",
+      "Putting security in the database with Postgres functions, Row Level Security and an audit log",
+      "Building a deterministic settle-up that needs at most one payment fewer than the number of people",
+      "Switching a whole app between left-to-right and right-to-left with a Kotlin native module",
+      "Sending push notifications from a database trigger through an Edge Function and FCM",
+      "Supporting 30 languages and many currencies",
+      "Building a light and dark design system with Reanimated motion, haptics and skeleton loading",
+      "Testing app logic with Jest and the database with SQL tests",
+    ],
+
+    links: {
+      github: "https://github.com/DevSaifullah0/ESplit",
+    },
+  },
   ptcsProject,
   {
     id: 1,

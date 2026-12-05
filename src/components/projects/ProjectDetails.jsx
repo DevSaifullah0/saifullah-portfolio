@@ -387,18 +387,22 @@ export default function ProjectDetails({
               View GitHub ↗
             </ProjectAction>
 
-            <ProjectAction
-              href={project.links.demo}
-            >
-              Watch Demo ↗
-            </ProjectAction>
+            {project.links.demo && (
+              <ProjectAction
+                href={project.links.demo}
+              >
+                Watch Demo ↗
+              </ProjectAction>
+            )}
 
-            <ProjectAction
-              href={project.links.apk}
-              download
-            >
-              Download APK ↓
-            </ProjectAction>
+            {project.links.apk && (
+              <ProjectAction
+                href={project.links.apk}
+                download
+              >
+                Download APK ↓
+              </ProjectAction>
+            )}
           </div>
         </div>
       </CaseStudySection>
