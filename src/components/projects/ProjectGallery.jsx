@@ -1,7 +1,4 @@
-"use client";
-
 import Image from "next/image";
-import { motion } from "motion/react";
 
 export default function ProjectGallery({ project }) {
   if (!project.images?.length) {
@@ -9,130 +6,50 @@ export default function ProjectGallery({ project }) {
   }
 
   return (
-    <section className="border-t border-gray-900 py-24">
-      <div className="mx-auto max-w-7xl px-6">
+    <section className="mx-auto max-w-7xl px-5 pb-8 pt-4 sm:px-8">
+      <h2 className="max-w-4xl text-[clamp(2.2rem,5.2vw,4rem)]">
+        App screens from
+        <span className="text-chalk-dim"> {project.title}.</span>
+      </h2>
 
-        {/* Gallery Heading */}
 
-        <motion.div
-          initial={{
-            opacity: 0,
-            y: 40,
-          }}
-          whileInView={{
-            opacity: 1,
-            y: 0,
-          }}
-          viewport={{
-            once: true,
-          }}
-          transition={{
-            duration: 0.7,
-          }}
-        >
-          <p className="text-sm uppercase tracking-[0.3em] text-gray-400">
-            Mobile UI Gallery
-          </p>
+      <p className="mt-6 max-w-2xl text-chalk-dim">
+        A closer look at the mobile interfaces, navigation flows and user
+        experiences built for the application.
+      </p>
 
-          <h2 className="mt-5 text-3xl font-bold md:text-5xl">
-            App screens from
-            <span className="text-gray-400">
-              {" "}
-              {project.title}.
-            </span>
-          </h2>
+      <p className="tabular mt-3 text-sm text-chalk-faint">
+        {project.images.length} application screens
+      </p>
 
-          <p className="mt-5 max-w-2xl leading-7 text-gray-400">
-            A closer look at the mobile interfaces, navigation flows and user experiences built for the application.
-          </p>
-
-          <p className="mt-3 text-sm text-gray-500">
-            {project.images.length} application screens
-          </p>
-        </motion.div>
-
-        {/* Gallery Grid */}
-
-        <div className="mt-12 grid grid-cols-2 gap-x-3 gap-y-8 md:mt-16 md:grid-cols-2 md:gap-x-6 md:gap-y-12 lg:grid-cols-3">
-          {project.images.map((image, index) => (
-            <motion.div
-              key={image.src}
-              initial={{
-                opacity: 0,
-                y: 60,
-                scale: 0.96,
-              }}
-              whileInView={{
-                opacity: 1,
-                y: 0,
-                scale: 1,
-              }}
-              viewport={{
-                once: true,
-                amount: 0.1,
-              }}
-              transition={{
-                duration: 0.6,
-                delay: (index % 3) * 0.08,
-              }}
-              whileHover={{
-                y: -8,
-              }}
-              className="group"
+      <ul className="mt-10 grid grid-cols-2 gap-x-3 gap-y-9 md:grid-cols-3 md:gap-x-5 lg:grid-cols-4">
+        {project.images.map((image) => (
+          <li key={image.src}>
+            <a
+              href={image.src}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open ${image.name} full size`}
+              className="group block"
             >
-              {/* Number + Screen Name */}
-
-              <div className="mb-3 flex items-center gap-2 md:mb-4 md:gap-4">
-                <span className="shrink-0 text-sm font-medium text-gray-500">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-
-                <div className="hidden h-px flex-1 bg-gray-900 sm:block" />
-
-                <h3 className="min-w-0 text-[13px] font-medium leading-tight text-gray-300 md:shrink-0 md:text-sm">
-                  {image.name}
-                </h3>
+              <div className="phone !aspect-[9/19.5] !rounded-[22px] !border-4 transition-transform duration-500 group-hover:-translate-y-1">
+                <Image
+                  src={image.src}
+                  alt={image.alt}
+                  fill
+                  loading="lazy"
+                  sizes="(min-width: 1024px) 280px, (min-width: 768px) 30vw, 46vw"
+                  className="object-cover object-top"
+                />
               </div>
 
-              {/* Screenshot Card */}
-
-              <motion.a
-                href={image.src}
-                target="_blank"
-                rel="noopener noreferrer"
-                whileTap={{
-                  scale: 0.98,
-                }}
-                className="relative block overflow-hidden rounded-2xl border border-gray-800 md:rounded-[28px] bg-[#070707] transition-colors duration-300 hover:border-gray-600"
-              >
-                {/* Exact Vertical Screenshot Area */}
-
-                <div className="relative aspect-[9/16] w-full overflow-hidden">
-                  <Image
-                    src={image.src}
-                    alt={image.alt}
-                    fill
-                    sizes="
-                      (max-width: 768px) 100vw,
-                      (max-width: 1024px) 50vw,
-                      33vw
-                    "
-                    className="object-contain transition-transform duration-500 group-hover:scale-[1.015]"
-                  />
-                </div>
-
-                {/* Hover Overlay */}
-
-                <div className="pointer-events-none absolute inset-0 flex items-end justify-center bg-gradient-to-t from-black/70 via-transparent to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                  <span className="rounded-full border border-white/20 bg-black/70 px-4 py-2 text-[13px] font-medium text-white backdrop-blur-md">
-                    View Full Size ↗
-                  </span>
-                </div>
-              </motion.a>
-            </motion.div>
-          ))}
-        </div>
-      </div>
+              <p className="mt-3 text-[0.95rem] font-semibold leading-tight text-chalk-dim transition-colors group-hover:text-chalk">
+                {image.name}
+              </p>
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

@@ -1,112 +1,108 @@
-"use client";
-
 import Link from "next/link";
-import { motion } from "motion/react";
 
-import SocialLinks from "../ui/SocialLinks";
+import { ArrowUp, ArrowUpRight, GitHub, LinkedIn, Mail, Pin } from "../ui/Icons";
 import { contact, navigation } from "../../data/site";
-
-const fadeUp = {
-  initial: { opacity: 0, y: 30 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.2 },
-  transition: { duration: 0.7 },
-};
 
 export default function Footer() {
   return (
-    <footer className="relative z-10 border-t border-gray-900 bg-black">
-      <div className="mx-auto max-w-7xl px-6 py-16">
-        <div className="grid gap-12 md:grid-cols-12">
-          {/* Brand */}
+    <footer className="mt-24 border-t border-line bg-plate">
+      <div className="seam" aria-hidden="true" />
 
-          <motion.div {...fadeUp} className="md:col-span-5">
-            <Link href="/" className="tap-area text-2xl font-bold">
-              Saifullah
-              <span className="text-gray-400">.</span>
-            </Link>
-
-            <p className="mt-4 max-w-md leading-7 text-gray-400">
-              React Native Full Stack Developer focused on building modern, responsive and user-friendly mobile applications.
-            </p>
-
-            <p className="mt-5 inline-flex items-center gap-3 rounded-full border border-gray-800 px-4 py-2 text-sm text-gray-300">
-              <span className="status-dot h-2 w-2 rounded-full bg-green-400" />
-              Open to internships &amp; junior roles
-            </p>
-          </motion.div>
-
-          {/* Navigation */}
-
-          <motion.nav
-            {...fadeUp}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            aria-label="Footer navigation"
-            className="md:col-span-3"
+      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-14 sm:px-8 md:grid-cols-12">
+        <div className="md:col-span-5">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-3 font-display text-4xl font-extrabold uppercase tracking-[0.04em]"
           >
-            <p className="text-[13px] font-semibold uppercase tracking-[0.25em] text-gray-400">
-              Navigate
-            </p>
+            <span aria-hidden="true" className="h-3 w-3 rounded-full bg-chalk" />
+            Saifullah
+          </Link>
 
-            <ul className="mt-5 space-y-4">
-              {navigation.map((item) => (
-                <li key={item.name}>
-                  <motion.span
-                    className="inline-block"
-                    whileHover={{ x: 6 }}
-                  >
-                    <Link
-                      href={item.href}
-                      className="link-underline text-gray-200 transition-colors hover:text-white"
-                    >
-                      {item.name}
-                    </Link>
-                  </motion.span>
-                </li>
-              ))}
-            </ul>
-          </motion.nav>
+          <p className="mt-4 max-w-md text-chalk-dim">
+            React Native Full Stack Developer focused on building modern,
+            responsive and user-friendly mobile applications.
+          </p>
 
-          {/* Connect */}
-
-          <motion.div
-            {...fadeUp}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="md:col-span-4"
-          >
-            <p className="text-[13px] font-semibold uppercase tracking-[0.25em] text-gray-400">
-              Connect
-            </p>
-
-            <a
-              href={`mailto:${contact.email}`}
-              className="link-underline mt-5 break-all text-gray-200 transition-colors hover:text-white"
-            >
-              {contact.email}
-            </a>
-
-            <p className="mt-3 text-sm text-gray-400">
-              {contact.location}
-            </p>
-
-            <SocialLinks className="mt-6" />
-          </motion.div>
+          <p className="mt-5 inline-flex items-center gap-3 rounded border border-line bg-plate-2 px-4 py-2 text-sm font-semibold text-chalk">
+            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-live" />
+            Open to internships &amp; junior roles
+          </p>
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 border-t border-gray-900 pt-8 text-sm text-gray-400 sm:flex-row sm:items-center sm:justify-between">
+        <nav aria-label="Footer navigation" className="md:col-span-3">
+          <h2 className="font-display text-xl tracking-[0.08em] text-chalk-faint">
+            Navigate
+          </h2>
+
+          <ul className="mt-4 space-y-1">
+            {navigation.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="link-quiet inline-flex min-h-11 items-center text-lg"
+                >
+                  {item.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="md:col-span-4">
+          <h2 className="font-display text-xl tracking-[0.08em] text-chalk-faint">
+            Connect
+          </h2>
+
+          <ul className="mt-4 space-y-1">
+            <li>
+              <a
+                href={`mailto:${contact.email}`}
+                className="link-quiet inline-flex min-h-11 items-center gap-3 break-all text-lg"
+              >
+                <Mail className="h-[18px] w-[18px] shrink-0" />
+                {contact.email}
+              </a>
+            </li>
+            <li>
+              <a
+                href={contact.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-quiet arrow-nudge inline-flex min-h-11 items-center gap-3 text-lg"
+              >
+                <GitHub className="h-[18px] w-[18px]" />
+                GitHub
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            </li>
+            <li>
+              <a
+                href={contact.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-quiet arrow-nudge inline-flex min-h-11 items-center gap-3 text-lg"
+              >
+                <LinkedIn className="h-[18px] w-[18px]" />
+                LinkedIn
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            </li>
+            <li className="flex min-h-11 items-center gap-3 text-lg text-chalk-dim">
+              <Pin className="h-[18px] w-[18px] shrink-0" />
+              {contact.location}
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="border-t border-line">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-6 text-sm text-chalk-faint sm:px-8">
           <p>© 2026 Saifullah. All rights reserved.</p>
 
-          <motion.button
-            type="button"
-            onClick={() =>
-              window.scrollTo({ top: 0, behavior: "smooth" })
-            }
-            whileHover={{ y: -4 }}
-            whileTap={{ scale: 0.95 }}
-            className="inline-flex min-h-11 w-fit items-center text-gray-200 transition-colors hover:text-white"
-          >
-            Back to top ↑
-          </motion.button>
+          <a href="#main" className="link-quiet inline-flex min-h-11 items-center gap-2 font-semibold">
+            Back to top
+            <ArrowUp />
+          </a>
         </div>
       </div>
     </footer>

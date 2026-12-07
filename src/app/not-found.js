@@ -1,42 +1,45 @@
 import Link from "next/link";
 
+import { ArrowRight } from "../components/ui/Icons";
+
 export default function NotFound() {
   return (
-    <main className="flex min-h-[calc(100dvh-80px)] items-center justify-center px-6">
-      <div className="max-w-3xl text-center">
-        <p className="text-sm font-semibold uppercase tracking-[0.3em] text-gray-500">
-          Error 404
-        </p>
+    <main className="mx-auto flex min-h-[calc(100dvh-68px)] max-w-7xl flex-col justify-center px-5 py-20 sm:px-8">
+      <h1 aria-label="Error 404">
+        <span aria-hidden="true" className="flex gap-2">
+          {["4", "0", "4"].map((digit, index) => (
+            <span
+              key={index}
+              style={{ "--i": index }}
+              className="cell flip h-[clamp(5.5rem,22vw,11rem)] w-[clamp(4rem,16vw,8rem)] font-display text-[clamp(4.4rem,18vw,9rem)] font-black leading-none"
+            >
+              {digit}
+            </span>
+          ))}
+        </span>
+      </h1>
 
-        <h1 className="mt-6 text-7xl font-bold tracking-tight sm:text-8xl md:text-9xl">
-          404
-        </h1>
+      <h2 className="mt-10 text-[clamp(2.2rem,5.6vw,4.4rem)]">
+        Page not
+        <span className="text-chalk-dim"> found.</span>
+      </h2>
 
-        <h2 className="mt-6 text-3xl font-bold md:text-5xl">
-          Page not
-          <span className="text-gray-400"> found.</span>
-        </h2>
+      <div className="seam mt-6 max-w-xs" aria-hidden="true" />
 
-        <p className="mx-auto mt-6 max-w-xl text-lg leading-8 text-gray-400">
-          The page you&apos;re looking for doesn&apos;t exist or may have been
-          moved. You can return home or explore my React Native projects.
-        </p>
+      <p className="mt-6 max-w-xl text-lg text-chalk-dim">
+        The page you&apos;re looking for doesn&apos;t exist or may have been
+        moved. You can return home or explore my React Native projects.
+      </p>
 
-        <div className="mt-10 flex flex-wrap justify-center gap-4">
-          <Link
-            href="/"
-            className="rounded-xl bg-white px-7 py-4 font-semibold text-black transition hover:bg-gray-200"
-          >
-            Back to Home
-          </Link>
+      <div className="mt-9 flex flex-wrap gap-3">
+        <Link href="/" className="btn btn-primary">
+          Back to Home
+        </Link>
 
-          <Link
-            href="/projects"
-            className="rounded-xl border border-gray-700 px-7 py-4 font-semibold text-white transition hover:border-white"
-          >
-            View Projects
-          </Link>
-        </div>
+        <Link href="/projects" className="btn btn-ghost">
+          View Projects
+          <ArrowRight />
+        </Link>
       </div>
     </main>
   );

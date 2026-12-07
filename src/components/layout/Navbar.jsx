@@ -1,265 +1,171 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "motion/react";
 
-import SocialLinks from "../ui/SocialLinks";
-import { navigation as allNavigation } from "../../data/site";
+import { GitHub, LinkedIn, Mail, Menu, Close } from "../ui/Icons";
+import { contact, navigation } from "../../data/site";
 
-// Resume is shown as the highlighted call-to-action button
-const navigation = allNavigation.filter((item) => item.href !== "/resume");
+// The Resume link is the highlighted action, the rest are tabs.
+const tabs = navigation.filter((item) => item.href !== "/resume");
 
 export default function Navbar() {
   const pathname = usePathname();
+  const [open, setOpen] = useState(false);
 
-  const [menuOpen, setMenuOpen] = useState(false);
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
 
-  const isActive = (href) => {
-    if (href === "/") {
-      return pathname === "/";
-    }
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
 
-    return pathname.startsWith(href);
-  };
+  const isActive = (href) =>
+    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <motion.header
-      initial={{
-        opacity: 0,
-        y: -30,
-      }}
-      animate={{
-        opacity: 1,
-        y: 0,
-      }}
-      transition={{
-        duration: 0.8,
-      }}
-      className="sticky top-0 z-[1000] border-b border-white/[0.05] bg-black/75 backdrop-blur-xl"
-    >
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-        {/* ================================================= */}
-        {/* BRAND */}
-        {/* ================================================= */}
-
-        <motion.div
-          whileHover={{
-            scale: 1.03,
-          }}
+    <header className="sticky top-0 z-50 border-b border-line bg-plate">
+      <nav
+        aria-label="Primary"
+        className="mx-auto flex h-[68px] max-w-7xl items-center justify-between gap-6 px-5 sm:px-8"
+      >
+        {/* Brand: a live marker, the name on a plate */}
+        <Link
+          href="/"
+          onClick={() => setOpen(false)}
+          className="flex min-h-11 shrink-0 items-center gap-3"
         >
-          <Link
-            href="/"
-            onClick={() => setMenuOpen(false)}
-            className="tap-area flex items-center gap-4"
-          >
-            <div>
-              <p className="text-2xl font-bold tracking-tight">
-                Saifullah
-                <span className="text-gray-400">.</span>
-              </p>
-            </div>
+          <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-chalk" />
 
-            {/* Developer Role - Desktop Only */}
+          <span className="font-display text-[1.7rem] font-extrabold uppercase leading-none tracking-[0.04em]">
+            Saifullah
+          </span>
 
-            <div className="hidden border-l border-gray-800 pl-4 lg:block">
-              <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-gray-500">
-                React Native
-              </p>
+          <span className="hidden border-l border-line pl-3 text-[13px] leading-tight text-chalk-faint xl:block">
+            React Native
+            <br />
+            Full Stack Developer
+          </span>
+        </Link>
 
-              <p className="mt-0.5 text-[13px] text-gray-400">
-                Full Stack Developer
-              </p>
-            </div>
-          </Link>
-        </motion.div>
+        {/* Desktop */}
 
-        {/* ================================================= */}
-        {/* DESKTOP NAVIGATION */}
-        {/* ================================================= */}
+        <div className="hidden items-center gap-1 lg:flex">
+          <ul className="flex items-center gap-4">
+            {tabs.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  aria-current={isActive(item.href) ? "page" : undefined}
+                  className="nav-link"
+                >
+                  {item.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
 
-        <div className="hidden items-center gap-7 lg:gap-9 md:flex">
-          {navigation.map((item) => (
-            <motion.div
-              key={item.name}
-              whileHover={{
-                y: -3,
-              }}
-            >
-              <Link
-                href={item.href}
-                aria-current={isActive(item.href) ? "page" : undefined}
-                className={`link-underline text-sm font-medium transition-colors ${
-                  isActive(item.href)
-                    ? "text-white"
-                    : "text-gray-300 hover:text-white"
-                }`}
+          <span aria-hidden="true" className="mx-4 h-6 w-px bg-line" />
+
+          <ul className="flex items-center gap-4">
+            <li>
+              <a
+                href={contact.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-quiet inline-flex min-h-10 items-center gap-2 font-semibold"
               >
-                {item.name}
-              </Link>
-            </motion.div>
-          ))}
+                <GitHub className="h-[18px] w-[18px]" />
+                GitHub
+              </a>
+            </li>
+            <li>
+              <a
+                href={contact.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-quiet inline-flex min-h-10 items-center gap-2 font-semibold"
+              >
+                <LinkedIn className="h-[18px] w-[18px]" />
+                LinkedIn
+              </a>
+            </li>
+          </ul>
 
-          {/* Social links (always visible) */}
-
-          <SocialLinks
-            variant="icon"
-            delay={0.6}
-            className="hidden border-l border-gray-800 pl-6 xl:flex"
-          />
-
-          {/* Resume */}
-
-          <motion.div
-            whileHover={{
-              scale: 1.05,
-              y: -2,
-            }}
-            whileTap={{
-              scale: 0.96,
-            }}
+          <Link
+            href="/resume"
+            className="btn btn-primary ml-4 !min-h-10 !px-4 !text-base"
           >
-            <Link
-              href="/resume"
-              className={`rounded-xl px-5 py-3 text-sm font-semibold transition ${
-                pathname === "/resume"
-                  ? "bg-gray-200 text-black"
-                  : "bg-white text-black hover:bg-gray-200"
-              }`}
-            >
-              Resume
-            </Link>
-          </motion.div>
+            Resume
+          </Link>
         </div>
 
-        {/* ================================================= */}
-        {/* MOBILE MENU BUTTON */}
-        {/* ================================================= */}
+        {/* Mobile toggle */}
 
         <button
           type="button"
-          aria-label="Toggle navigation menu"
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((previous) => !previous)}
-          className="flex h-11 w-11 flex-col items-center justify-center gap-[5px] md:hidden"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          onClick={() => setOpen((value) => !value)}
+          className="-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-md text-chalk lg:hidden"
         >
-          <motion.span
-            animate={{
-              rotate: menuOpen ? 45 : 0,
-              y: menuOpen ? 7 : 0,
-            }}
-            className="h-[2px] w-6 bg-white"
-          />
-
-          <motion.span
-            animate={{
-              opacity: menuOpen ? 0 : 1,
-            }}
-            className="h-[2px] w-6 bg-white"
-          />
-
-          <motion.span
-            animate={{
-              rotate: menuOpen ? -45 : 0,
-              y: menuOpen ? -7 : 0,
-            }}
-            className="h-[2px] w-6 bg-white"
-          />
+          {open ? <Close /> : <Menu />}
         </button>
       </nav>
 
-      {/* ================================================= */}
-      {/* MOBILE MENU */}
-      {/* ================================================= */}
+      {/* Mobile menu: a scoreboard list */}
 
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            initial={{
-              opacity: 0,
-              height: 0,
-            }}
-            animate={{
-              opacity: 1,
-              height: "auto",
-            }}
-            exit={{
-              opacity: 0,
-              height: 0,
-            }}
-            transition={{
-              duration: 0.3,
-            }}
-            className="max-h-[calc(100dvh-65px)] overflow-y-auto border-t border-gray-900 bg-black md:hidden"
-          >
-            <div className="px-6 py-6">
-              {/* Mobile Identity */}
+      {open && (
+        <div
+          id="mobile-menu"
+          className="fade-in fixed inset-x-0 top-[68px] z-40 h-[calc(100dvh-68px)] overflow-y-auto border-t border-line bg-plate lg:hidden"
+        >
+          <ul className="mx-auto max-w-7xl px-5 pb-10 pt-2">
+            {navigation.map((item) => (
+              <li key={item.href} className="border-b border-line">
+                <Link
+                  href={item.href}
+                  aria-current={isActive(item.href) ? "page" : undefined}
+                  className={`flex min-h-16 items-center justify-between font-display text-3xl font-extrabold uppercase tracking-[0.04em] ${
+                    isActive(item.href) ? "text-live-hi" : "text-chalk"
+                  }`}
+                >
+                  {item.name}
 
-              <div className="mb-6 border-b border-gray-900 pb-6">
-                <p className="text-[13px] uppercase tracking-[0.25em] text-gray-500">
-                  React Native
-                </p>
+                  {isActive(item.href) && (
+                    <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-live" />
+                  )}
+                </Link>
+              </li>
+            ))}
 
-                <p className="mt-1 text-sm text-gray-300">
-                  Full Stack Developer
-                </p>
-              </div>
+            <li className="pt-8 text-sm text-chalk-faint">Find me online</li>
 
-              {/* Links */}
-
-              <div className="flex flex-col">
-                {navigation.map((item, index) => (
-                  <motion.div
-                    key={item.name}
-                    initial={{
-                      opacity: 0,
-                      x: -20,
-                    }}
-                    animate={{
-                      opacity: 1,
-                      x: 0,
-                    }}
-                    transition={{
-                      delay: index * 0.06,
-                    }}
-                  >
-                    <Link
-                      href={item.href}
-                      onClick={() => setMenuOpen(false)}
-                      className={`flex items-center justify-between border-b border-gray-900 py-4 text-lg font-medium transition-colors hover:text-white ${
-                        isActive(item.href)
-                          ? "text-white"
-                          : "text-gray-300"
-                      }`}
-                    >
-                      <span>{item.name}</span>
-
-                      {isActive(item.href) && (
-                        <span className="h-1.5 w-1.5 rounded-full bg-white" />
-                      )}
-                    </Link>
-                  </motion.div>
-                ))}
-              </div>
-
-              {/* Resume */}
-
-              <Link
-                href="/resume"
-                onClick={() => setMenuOpen(false)}
-                className="mt-6 block rounded-xl bg-white px-5 py-4 text-center font-semibold text-black"
-              >
-                View Resume
-              </Link>
-
-              {/* Social links */}
-
-              <SocialLinks className="mt-6" delay={0.3} />
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.header>
+            {[
+              { label: "GitHub", href: contact.github, Icon: GitHub, ext: true },
+              { label: "LinkedIn", href: contact.linkedin, Icon: LinkedIn, ext: true },
+              { label: contact.email, href: `mailto:${contact.email}`, Icon: Mail },
+            ].map(({ label, href, Icon, ext }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  {...(ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className="flex min-h-12 items-center gap-3 break-all text-lg text-chalk"
+                >
+                  <Icon className="h-[18px] w-[18px] shrink-0 text-chalk-faint" />
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </header>
   );
 }

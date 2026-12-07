@@ -1,132 +1,57 @@
-"use client";
-
 import Link from "next/link";
-import { motion } from "motion/react";
+
+import { ArrowRight } from "../ui/Icons";
+
+const strengths = [
+  "Responsive Mobile UI",
+  "React Navigation",
+  "Reusable Components",
+  "REST API Integration",
+];
 
 export default function AboutPreview() {
-  const strengths = [
-    "Responsive Mobile UI",
-    "React Navigation",
-    "Reusable Components",
-    "REST API Integration",
-  ];
-
   return (
-    <section className="border-t border-gray-900 py-32">
-      <div className="mx-auto max-w-7xl px-6">
-        <div className="grid gap-16 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
-          {/* Left */}
+    <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 md:py-24">
+      <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-5">
+          <h2 className="text-[clamp(2.4rem,6vw,4.4rem)]">
+            Building full stack
+            <span className="block text-chalk-dim">mobile experiences.</span>
+          </h2>
 
-          <motion.div
-            initial={{
-              opacity: 0,
-              x: -50,
-            }}
-            whileInView={{
-              opacity: 1,
-              x: 0,
-            }}
-            viewport={{
-              once: true,
-              amount: 0.2,
-            }}
-            transition={{
-              duration: 0.8,
-            }}
+          
+        </div>
+
+        <div className="lg:col-span-7">
+          <p className="max-w-2xl text-lg text-chalk-dim md:text-xl md:leading-9">
+            I&apos;m a React Native Full Stack Developer focused on building
+            modern, responsive and user-friendly mobile applications. I work
+            with React Native and JavaScript for the interface and with
+            Supabase and PostgreSQL for the backend, creating clean
+            interfaces, smooth navigation flows and reusable components.
+          </p>
+
+          <p className="mt-6 max-w-2xl text-chalk-dim md:text-lg">
+            I also build the backend side: databases, authentication and APIs,
+            so each app is a complete, real-world experience from the screen
+            to the data.
+          </p>
+
+          <ul className="mt-8 flex flex-wrap gap-2">
+            {strengths.map((item) => (
+              <li key={item} className="chip !min-h-10 !px-4 !text-base !text-chalk">
+                {item}
+              </li>
+            ))}
+          </ul>
+
+          <Link
+            href="/about"
+            className="link mt-9 inline-flex min-h-11 items-center gap-2 font-display text-xl font-extrabold uppercase tracking-[0.08em]"
           >
-            <p className="text-sm font-semibold uppercase tracking-[0.3em] text-gray-400">
-              About Me
-            </p>
-
-            <h2 className="mt-6 text-4xl font-bold leading-tight tracking-tight md:text-6xl">
-              Building full stack
-              <span className="block text-gray-400">
-                mobile experiences.
-              </span>
-            </h2>
-          </motion.div>
-
-          {/* Right */}
-
-          <motion.div
-            initial={{
-              opacity: 0,
-              y: 60,
-            }}
-            whileInView={{
-              opacity: 1,
-              y: 0,
-            }}
-            viewport={{
-              once: true,
-              amount: 0.2,
-            }}
-            transition={{
-              duration: 0.8,
-              delay: 0.1,
-            }}
-          >
-            <p className="max-w-2xl text-lg leading-8 text-gray-400">
-              I&apos;m a React Native Full Stack Developer focused on building modern, responsive and user-friendly mobile applications. I work with React Native and JavaScript for the interface and with Supabase and PostgreSQL for the backend, creating clean interfaces, smooth navigation flows and reusable components.
-            </p>
-
-            <p className="mt-6 max-w-2xl leading-8 text-gray-400">
-              I also build the backend side: databases, authentication and APIs, so each app is a complete, real-world experience from the screen to the data.
-            </p>
-
-            {/* Strengths */}
-
-            <div className="mt-10 grid gap-3 sm:grid-cols-2">
-              {strengths.map((strength, index) => (
-                <motion.div
-                  key={strength}
-                  initial={{
-                    opacity: 0,
-                    y: 25,
-                  }}
-                  whileInView={{
-                    opacity: 1,
-                    y: 0,
-                  }}
-                  viewport={{
-                    once: true,
-                  }}
-                  transition={{
-                    delay: index * 0.08,
-                  }}
-                  whileHover={{
-                    x: 5,
-                    borderColor: "#555555",
-                  }}
-                  className="flex items-center gap-4 rounded-2xl border border-gray-900 bg-[#070707] p-5"
-                >
-                  <span className="text-[13px] text-gray-500">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-
-                  <span className="font-medium text-gray-300">
-                    {strength}
-                  </span>
-                </motion.div>
-              ))}
-            </div>
-
-            {/* Link */}
-
-            <motion.div
-              whileHover={{
-                x: 6,
-              }}
-              className="mt-10 w-fit"
-            >
-              <Link
-                href="/about"
-                className="link-underline text-gray-300 transition hover:text-white"
-              >
-                More About Me →
-              </Link>
-            </motion.div>
-          </motion.div>
+            More About Me
+            <ArrowRight />
+          </Link>
         </div>
       </div>
     </section>

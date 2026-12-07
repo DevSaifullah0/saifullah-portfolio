@@ -1,20 +1,21 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Big_Shoulders, Barlow } from "next/font/google";
 import "./globals.css";
 
 import Navbar from "../components/layout/Navbar";
 import Footer from "../components/layout/Footer";
 
-import BackgroundEffects from "../components/ui/BackgroundEffects";
-import ScrollProgress from "../components/ui/ScrollProgress";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Painted scoreboard lettering for headlines and numerals.
+const display = Big_Shoulders({
+  variable: "--font-big-shoulders",
   subsets: ["latin"],
+  weight: ["700", "800", "900"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+// A sturdy, DIN-like sans for reading.
+const body = Barlow({
+  variable: "--font-barlow",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 
@@ -22,6 +23,10 @@ const geistMono = Geist_Mono({
 const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
   : "http://localhost:3000";
+
+export const viewport = {
+  themeColor: "#0b1220",
+};
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
@@ -69,17 +74,21 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} bg-black font-sans text-white antialiased`}
-      >
-        <ScrollProgress />
-
-        <BackgroundEffects />
+    // The font variables live on <html> so the theme's --font-* tokens resolve.
+    <html lang="en" className={`${display.variable} ${body.variable}`}>
+      <body className="font-sans antialiased">
+        <a
+          href="#main"
+          className="sr-only rounded-md bg-live px-4 py-2 font-semibold text-plate focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100]"
+        >
+          Skip to content
+        </a>
 
         <Navbar />
 
-        <div className="relative z-10">{children}</div>
+        <div id="main" tabIndex={-1} className="outline-none">
+          {children}
+        </div>
 
         <Footer />
       </body>

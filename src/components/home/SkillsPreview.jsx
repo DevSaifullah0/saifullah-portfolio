@@ -1,138 +1,57 @@
-"use client";
-
 import Link from "next/link";
-import { motion } from "motion/react";
+
+import { ArrowRight } from "../ui/Icons";
 import { skillGroups } from "../../data/skills";
 
 export default function SkillsPreview() {
   return (
-    <section className="border-t border-gray-900 py-32">
-      <div className="mx-auto max-w-7xl px-6">
+    <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 md:py-24">
+      <h2 className="max-w-4xl text-[clamp(2.4rem,6vw,4.4rem)]">
+        Technologies I use to build mobile experiences.
+      </h2>
 
-        {/* Heading */}
 
-        <motion.div
-          initial={{
-            opacity: 0,
-            y: 50,
-          }}
-          whileInView={{
-            opacity: 1,
-            y: 0,
-          }}
-          viewport={{
-            once: true,
-          }}
-          transition={{
-            duration: 0.8,
-          }}
-        >
-          <p className="text-sm font-semibold uppercase tracking-[0.3em] text-gray-400">
-            Full Stack
-          </p>
+      <p className="mt-6 max-w-2xl text-lg text-chalk-dim">
+        My primary focus is React Native full stack development, from
+        responsive mobile interfaces and navigation to backend services,
+        databases and API integration.
+      </p>
 
-          <h2 className="mt-5 max-w-4xl text-4xl font-bold leading-tight md:text-6xl">
-            Technologies I use to build
-            <span className="text-gray-400">
-              {" "}
-              mobile experiences.
-            </span>
-          </h2>
-
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-gray-400">
-            My primary focus is React Native full stack development, from responsive mobile interfaces and navigation to backend services, databases and API integration.
-          </p>
-        </motion.div>
-
-        {/* Skill Groups */}
-
-        <div className="mt-16 grid gap-4 md:grid-cols-2">
-          {skillGroups.map((group, index) => (
-            <motion.div
-              key={group.title}
-              initial={{
-                opacity: 0,
-                y: 50,
-                scale: 0.97,
-              }}
-              whileInView={{
-                opacity: 1,
-                y: 0,
-                scale: 1,
-              }}
-              viewport={{
-                once: true,
-                amount: 0.2,
-              }}
-              transition={{
-                duration: 0.6,
-                delay: index * 0.1,
-              }}
-              whileHover={{
-                y: -7,
-                borderColor: "#444444",
-              }}
-              className="group rounded-3xl border border-gray-900 bg-[#070707] p-8"
-            >
-              {/* Number */}
-
-              <div className="flex items-center justify-between">
-                <p className="text-sm text-gray-500">
-                  {String(index + 1).padStart(2, "0")}
-                </p>
-
-                <span className="text-[13px] uppercase tracking-[0.2em] text-gray-500">
-                  Full Stack
-                </span>
-              </div>
-
-              {/* Group Title */}
-
-              <h3 className="mt-6 text-2xl font-bold transition-colors group-hover:text-white">
-                {group.title}
-              </h3>
-
-              {/* Description */}
-
-              <p className="mt-3 max-w-md leading-7 text-gray-400">
-                {group.description}
-              </p>
-
-              {/* Skills */}
-
-              <div className="mt-7 flex flex-wrap gap-2">
-                {group.skills.map((skill) => (
-                  <motion.span
-                    key={skill}
-                    whileHover={{
-                      scale: 1.05,
-                      y: -2,
-                    }}
-                    className="rounded-full border border-gray-800 bg-[#0d0d0d] px-4 py-2 text-sm text-gray-300"
-                  >
-                    {skill}
-                  </motion.span>
-                ))}
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* About Link */}
-
-        <motion.div
-          className="mt-10 w-fit"
-          whileHover={{
-            x: 5,
-          }}
-        >
-          <Link
-            href="/about"
-            className="link-underline text-gray-300 transition hover:text-white"
+      {/* the team sheet: one painted row per group */}
+      <dl className="plate rivets mt-12 divide-y divide-line">
+        {skillGroups.map((group) => (
+          <div
+            key={group.title}
+            className="grid gap-4 p-6 md:grid-cols-[minmax(0,17rem)_1fr] md:gap-10 md:p-8"
           >
-            Explore my skills →
-          </Link>
-        </motion.div>
+            <div>
+              <dt className="font-display text-3xl font-extrabold uppercase leading-none tracking-[0.02em]">
+                {group.title}
+              </dt>
+              <p className="mt-3 text-sm text-chalk-faint">{group.description}</p>
+            </div>
+
+            <dd>
+              <ul className="flex flex-wrap gap-2">
+                {group.skills.map((skill) => (
+                  <li key={skill} className="chip !min-h-9 !px-3 !text-[0.95rem] !text-chalk">
+                    {skill}
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        ))}
+      </dl>
+
+      <div className="mt-8">
+        <Link
+          href="/about"
+          className="link inline-flex min-h-11 items-center gap-2 font-display text-xl font-extrabold uppercase tracking-[0.08em]"
+        >
+          Explore my skills
+          <ArrowRight />
+        </Link>
       </div>
     </section>
   );
